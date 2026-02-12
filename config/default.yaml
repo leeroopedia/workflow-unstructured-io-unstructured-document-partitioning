@@ -1,0 +1,64 @@
+# Default configuration for the Document Partitioning pipeline.
+#
+# This file defines the default parameters for each stage of the pipeline:
+# file type detection, strategy selection, partitioning, and element processing.
+
+# --- Partitioning ---
+partitioning:
+  # Strategy: "auto", "fast", "hi_res", "ocr_only"
+  #   auto     - automatically selects the best strategy per document type
+  #   fast     - text extraction only, no deep learning models
+  #   hi_res   - layout detection with deep learning models (most accurate)
+  #   ocr_only - OCR extraction on every page
+  strategy: "auto"
+
+  # Languages present in the document (ISO 639-1 codes).
+  # Used for OCR and language detection. Leave empty for auto-detection.
+  # Examples: ["en"], ["en", "es"], ["de"]
+  languages: []
+
+  # Detect language per element instead of at the document level.
+  detect_language_per_element: false
+
+  # Page number to assign to the first page (useful for partial documents).
+  starting_page_number: 1
+
+  # Document types to skip table structure inference for.
+  # Possible values: pdf, jpg, png, heic, docx, pptx, xlsx, html, etc.
+  skip_infer_table_types:
+    - "pdf"
+    - "jpg"
+    - "png"
+    - "heic"
+
+  # Layout detection model name for hi_res strategy.
+  # Leave null to use the default model.
+  hi_res_model_name: null
+
+# --- PDF-Specific Options ---
+pdf:
+  # Extract images embedded in PDFs (requires strategy=hi_res).
+  extract_images_in_pdf: false
+
+  # Element types whose images should be extracted (e.g., ["Image", "Table"]).
+  extract_image_block_types: null
+
+  # Directory to save extracted images.
+  extract_image_block_output_dir: null
+
+  # Store extracted images as base64 in element metadata.
+  extract_image_block_to_payload: false
+
+# --- Output ---
+output:
+  # Output format: "json", "dict", "csv"
+  format: "json"
+
+  # JSON indentation level.
+  indent: 4
+
+  # File encoding for output.
+  encoding: "utf-8"
+
+  # Output directory for results. If null, prints to stdout.
+  output_dir: null
